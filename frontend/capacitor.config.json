@@ -1,0 +1,14 @@
+{
+  "appId": "in.schemesaathi.app",
+  "appName": "SchemeSaathi",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "Camera": {
+      "presentationStyle": "fullscreen"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+*.pem
+*.key
+
+# Database & Uploads
+database/*.db
+database/*.sqlite*
+database/uploads/*
+!database/uploads/.gitkeep
+
+# OCR binary data (download eng/kan/osd traineddata locally if needed)
+*.traineddata
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Android / Capacitor
+android/app/build/
+android/.gradle/
+android/local.properties
+*.apk
+*.aab
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+.tools/

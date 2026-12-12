@@ -1,0 +1,7 @@
+# SchemeSaathi Architecture Overview
+
+1. **Frontend (`frontend/`)**: React 18 SPA styled with Tailwind CSS (`#0B3D91` Deep Blue primary, `#0F7B43` Green secondary) and Capacitor plugins for Android Camera and lifecycle integration. Uses Web Speech API (`SpeechRecognition` + `speechSynthesis`) with explicit `voiceschanged` waiting and user-gesture playback for the first-question audio fix.
+2. **Backend (`backend/`)**: Flask REST APIs with SQLAlchemy ORM over SQLite (`database/schemesaathi.db`). Keeps `GEMINI_API_KEY`, `SECRET_KEY`, `JWT_SECRET_KEY`, and SMS credentials strictly server-side.
+3. **Eligibility Engine (`backend/app/eligibility/engine.py`)**: Deterministic rule-based matching over `Verified` & `Active` scheme records. Enforces strict state applicability (`All India` vs `Karnataka`), gap analysis, and alternative scheme recommendations.
+4. **Document Processing (`backend/app/document_processing/ocr_service.py`)**: Uses `pypdf` for PDFs and `pytesseract` (Tesseract OCR) + Pillow image quality checks for images, masks 12-digit Aadhaar patterns, checks expiry dates against current date, and compares extracted fields against the citizen profile.
+5. **Security**: Login-free guest sessions (JWT scoped to temporary guest profile), optional HMAC-hashed OTP login (with explicit development-only banner when SMS provider is absent), RBAC-protected Admin portal, rate limiting, and audit logs.
